@@ -5,6 +5,7 @@
 ### Added
 
 - Open Settings directly from the detail card.
+- Option to show Claude’s weekly limit as the main usage number.
 
 ## [0.4.4] - 2026-10-31
 
