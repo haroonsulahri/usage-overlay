@@ -6,6 +6,7 @@
 
 - Open Settings directly from the detail card.
 - Option to show Claude’s weekly limit as the main usage number.
+- Option to follow Codex windows while still tracking other apps.
 
 ## [0.4.4] - 2026-10-31
 
