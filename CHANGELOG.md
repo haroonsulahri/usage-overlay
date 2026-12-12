@@ -10,6 +10,7 @@
 ### Changed
 
 - Move the usage detail card closer to the rail.
+- Optional Codex desktop colour matching.
 
 ## [0.4.4] - 2026-10-31
 

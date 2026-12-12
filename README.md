@@ -131,6 +131,7 @@ Remove either shortcut without touching the application files:
 | Click the settings gear in the detail card | Opens Settings |
 | Enable Claude’s weekly main number in Settings | Show its weekly usage on the rail and in other-app summaries |
 | Enable “Only follow Codex windows” in Settings | Keep the rail out of Claude and Cursor windows while still tracking their usage |
+| Choose “Match Codex colours” in Settings | Use the Codex desktop theme colours when available |
 | Move the pointer away | Closes an unpinned detail card |
 | Click the rail | Pins or unpins usage details |
 | Click the card's close button | Closes only the detail card |
