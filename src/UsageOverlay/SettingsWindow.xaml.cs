@@ -183,6 +183,14 @@ public partial class SettingsWindow : Window
         ValidationText.Text = string.Empty;
         SavedStatusText.Text = string.Empty;
 
+        if (CodexOnlyVisibilityRadio.IsChecked == true && OverlayOnlyOnCodexCheckBox.IsChecked == true &&
+            CodexEnabledCheckBox.IsChecked != true)
+        {
+            ValidationText.Text = "Enable Codex or clear Only follow Codex windows.";
+            OverlayOnlyOnCodexCheckBox.Focus();
+            return;
+        }
+
         var cursorEnabled = CursorEnabledCheckBox.IsChecked == true;
         var cursorAccountUsage = CursorAccountUsageCheckBox.IsChecked == true;
         var cursorEmail = CursorEmailTextBox.Text.Trim();

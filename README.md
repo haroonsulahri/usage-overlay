@@ -34,7 +34,7 @@ Both sources are off by default. Tokens are read only when needed, sent only to 
 
 ## What it shows
 
-The collapsed rail is designed to stay out of the way. Its fill and compact label show the amount remaining at a glance. Claude's rail shows the **5-hour limit** whenever it is available, with the weekly limit kept in the detail card. If Claude returns only a weekly limit, the rail uses that reading. Codex and Cursor keep their existing limit selection.
+The collapsed rail is designed to stay out of the way. Its fill and compact label show the amount remaining at a glance. By default, Claude's rail shows the **5-hour limit** whenever it is available, with the weekly limit kept in the detail card. If Claude returns only a weekly limit, the rail uses that reading. Codex and Cursor keep their existing limit selection.
 
 Hover over the rail to open the detail card. The card shows:
 
