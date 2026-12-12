@@ -730,10 +730,10 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock x:Name="ValidationText"
+                    <TextBlock x:Name="ValidationText" TextWrapping="Wrap" Margin="0,0,8,0"
                                Foreground="{DynamicResource OverlayCriticalBrush}"
                                FontSize="{StaticResource OverlayTextSmall}" />
-                    <TextBlock x:Name="SavedStatusText"
+                    <TextBlock x:Name="SavedStatusText" TextWrapping="Wrap" Margin="0,0,8,0"
                                Foreground="{DynamicResource OverlayNormalBrush}"
                                FontSize="{StaticResource OverlayTextSmall}" />
                 </StackPanel>
