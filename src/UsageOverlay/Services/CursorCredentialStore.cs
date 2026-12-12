@@ -6,7 +6,7 @@ using UsageOverlay.Infrastructure;
 namespace UsageOverlay.Services;
 
 /// <summary>
-/// Keeps the Cursor Admin API key encrypted with Windows DPAPI for the current user.
+/// Keeps the Grok Build Admin API key encrypted with Windows DPAPI for the current user.
 /// The key is never written to settings, logs or reports.
 /// </summary>
 public sealed class CursorCredentialStore

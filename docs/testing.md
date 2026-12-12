@@ -12,7 +12,7 @@ It performs:
 
 - Release restore and build
 - Compiler and analyzer checks with warnings treated as errors
-- Dependency-free specifications for parsing, calculations, settings, and log redaction, including Claude status-line parsing, the Claude snapshot and host tracking, Cursor spend parsing, app identification and per-provider thresholds
+- Dependency-free specifications for parsing, calculations, settings, and log redaction, including Claude status-line parsing, the Claude snapshot and host tracking, Grok Build spend parsing, app identification and per-provider thresholds
 - Claude Code integration checks against a temporary profile: connecting with and without an existing status line, idempotent reconnects, restoring the original, leaving a status line the user replaced, repairing the command after the executable moves, and refusing malformed settings
 - Process-level checks using an isolated fake App Server and temporary `CODEX_HOME`: initial usage, external logout, login to a second account, direct account switching, late replies and child-process cancellation. The fake server also rejects any routine request that forces token refresh.
 
@@ -43,7 +43,7 @@ Recommended visual states:
 | `75` | Amber rail, 25% left, with the weekly detail row |
 | `92` | Red rail, 8% left, with the weekly detail row |
 
-Add `--provider=claude` or `--provider=cursor` to lead with that app; the others appear under **Other apps**.
+Add `--provider=claude` or `--provider=grokbuild` to lead with that app; the others appear under **Other apps**.
 
 ## Manual acceptance matrix
 
@@ -109,8 +109,8 @@ Before tagging a release:
 | Claude Code in Windows Terminal or VS Code | After a reply, focusing that window shows the Claude rail; File Explorer and the desktop do not |
 | Claude Code exits | Its terminal stops showing the Claude rail within a few seconds |
 | Claude reading older than 15 minutes | Status shows its age in amber; past resets show the window as reset |
-| Cursor with valid key and email | Rail shows spend against the limit; card shows the amounts |
-| Cursor with rejected key or unknown email | Card shows `Key rejected` or `Not found` without retry storms |
+| Grok Build with valid key and email | Rail shows spend against the limit; card shows the amounts |
+| Grok Build with rejected key or unknown email | Card shows `Key rejected` or `Not found` without retry storms |
 | Other apps | Card lists enabled apps; clicking one shows it until another app comes to the front |
 | Tray tooltip | Summarises each enabled app with usage |
 | Uninstall with Claude on | The previous Claude Code status line is restored |

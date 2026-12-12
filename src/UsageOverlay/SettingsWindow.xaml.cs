@@ -206,7 +206,7 @@ public partial class SettingsWindow : Window
         if (cursorEnabled && !cursorAccountUsage &&
             (cursorEmail.Length == 0 || !cursorEmail.Contains('@', StringComparison.Ordinal)))
         {
-            ValidationText.Text = "Enter the email address of your Cursor account.";
+            ValidationText.Text = "Enter the email address of your Grok Build account.";
             CursorEmailTextBox.Focus();
             return;
         }
@@ -366,7 +366,7 @@ public partial class SettingsWindow : Window
             ? "The saved key will be removed when you save."
             : _hasCursorKey
                 ? "A key is saved, encrypted for your Windows account. Paste a new one to replace it."
-                : "A Cursor team admin can create one in the Cursor team dashboard. It’s stored encrypted for your Windows account.";
+                : "A Grok Build team admin can create one in the Grok Build team dashboard. It’s stored encrypted for your Windows account.";
     }
 
     private void CancelButton_OnClick(object sender, RoutedEventArgs eventArgs)

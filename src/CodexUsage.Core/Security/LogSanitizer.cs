@@ -40,7 +40,7 @@ public static partial class LogSanitizer
         RegexOptions.CultureInvariant)]
     private static partial Regex OpenAiKeyPattern();
 
-    // Admin and API keys that use a "key_" prefix, such as Cursor Admin API keys.
+    // Admin and API keys that use a "key_" prefix, such as Grok Build Admin API keys.
     [GeneratedRegex(
         "\\bkey_[A-Za-z0-9_-]{16,}\\b",
         RegexOptions.CultureInvariant)]

@@ -14,7 +14,7 @@
     <Company>Haroone.com</Company>
     <Authors>Haroone.com</Authors>
     <Copyright>Copyright (c) 2026 Haroone.com</Copyright>
-    <Description>Unofficial Windows usage rail for Codex, Claude and Cursor.</Description>
+    <Description>Unofficial Windows usage rail for Codex, Claude and Grok Build.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <StartupObject>UsageOverlay.Program</StartupObject>
   </PropertyGroup>
@@ -30,6 +30,6 @@
 
   <ItemGroup>
     <Resource Include="Assets\UsageOverlay.ico" />
-    <Resource Include="Assets\Logos\*.png" />
+    <Resource Include="Assets\Logos\codex.png" />
   </ItemGroup>
 </Project>

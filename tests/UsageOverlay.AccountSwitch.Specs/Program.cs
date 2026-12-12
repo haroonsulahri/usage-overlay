@@ -34,6 +34,13 @@ if (args.Contains("--fake"))
 }
 
 SettingsPersistenceSpecs.Run();
+foreach (var alias in new[] { "grokbuild", "Grok-Build", "cursor" })
+{
+    var demo = OverlayOptions.Parse(["--demo=45", $"--provider={alias}"]);
+    Assert(demo.DemoProvider == CodexUsage.Core.Providers.UsageProviderKind.Cursor &&
+        CodexUsage.Core.Providers.UsageProviderCatalog.DisplayName(demo.DemoProvider.Value) == "Grok Build",
+        $"Demo alias {alias} selects Grok Build");
+}
 var paletteFile = Path.GetTempFileName();
 try
 {

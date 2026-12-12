@@ -4,14 +4,14 @@
 
 **See how much AI usage you have left without leaving the app you're working in.**
 
-Usage Overlay is a small, open-source Windows companion for AI coding apps. It places a slim usage rail beside **Codex**, **Claude** (the desktop app and Claude Code terminals) and **Cursor**, and opens a compact detail card when you need the numbers. The rail follows whichever app is in front, so you always see the limit that matters right now.
+Usage Overlay is a small, open-source Windows companion for AI coding apps. It places a slim usage rail beside **Codex**, **Claude** (the desktop app and Claude Code terminals) and **Grok Build**, and opens a compact detail card when you need the numbers. The rail follows whichever app is in front, so you always see the limit that matters right now.
 
-It runs as its own process. It does not modify these apps, inject code into them or read conversations. By default it never handles your credentials; the optional unofficial account sources described below read the sign-in Claude Code or Cursor saved on your PC.
+It runs as its own process. It does not modify these apps, inject code into them or read conversations. By default it never handles your credentials; the optional unofficial account sources described below read the sign-in Claude Code or Grok Build saved on your PC.
 
 Built by [Haroone.com](https://haroone.com).
 
 > [!IMPORTANT]
-> Usage Overlay is an independent preview project. It is not affiliated with or endorsed by OpenAI, Anthropic or Anysphere (Cursor).
+> Usage Overlay is an independent preview project. It is not affiliated with or endorsed by OpenAI, Anthropic or the makers of Grok Build.
 
 ## Supported apps
 
@@ -19,22 +19,24 @@ Built by [Haroone.com](https://haroone.com).
 | --- | --- | --- | --- |
 | <img src="src/UsageOverlay/Assets/Logos/codex.png" width="28" height="28" alt=""> **Codex** | The Codex desktop app | The documented Codex App Server `account/rateLimits/*` methods, through the Codex CLI already signed in on your PC | On by default |
 | <img src="docs/images/providers/claude.png" width="28" height="28" alt=""> **Claude** | The Claude desktop app, and any terminal or editor window running Claude Code | Your Pro or Max plan's 5-hour and weekly limits, which Claude Code passes to its status line. Optionally (unofficial) read from your Claude sign-in | Turn on **Claude** in Settings |
-| <img src="src/UsageOverlay/Assets/Logos/cursor.png" width="28" height="28" alt=""> **Cursor** *(experimental)* | The Cursor editor | Your plan usage from your Cursor sign-in (unofficial), or your spend from the official team Admin API | Turn on **Cursor** and choose a source |
+| **Grok Build** *(experimental)* | The Grok Build editor | Your plan usage from your Grok Build sign-in (unofficial), or your spend from the official team Admin API | Turn on **Grok Build** and choose a source |
 
 Claude's plan limits are shared across Claude.ai, the desktop app and Claude Code, so one reading serves all of them. It refreshes whenever Claude Code replies; between replies the card shows how old the reading is.
 
 ### Unofficial account sources
 
-Neither the Claude desktop app nor individual Cursor plans offer an official usage API. Two opt-in options fill that gap:
+Neither the Claude desktop app nor individual Grok Build plans offer an official usage API. Two opt-in options fill that gap:
 
 - **Read usage from my Claude sign-in:** uses the OAuth sign-in Claude Code saved in `~\.claude\.credentials.json` to call `https://api.anthropic.com/api/oauth/usage` every 5 minutes, the endpoint behind Claude's usage page. Use this if you mostly work in the Claude desktop app. Claude Code must have been signed in on this PC once.
-- **Read usage from my Cursor sign-in:** reads the access token the Cursor editor saved in `%APPDATA%\Cursor\User\globalStorage\state.vscdb` (opened read-only) and calls the editor’s `https://api2.cursor.sh/aiserver.v1.DashboardService/GetCurrentPeriodUsage` endpoint every 5 minutes. The rail shows the allowance and reset time reported by the editor; the website’s separate monthly usage summary is not used because it can report an unused pool while the editor’s current allowance is partly spent.
+- **Read usage from my Grok Build sign-in:** reads the access token the Grok Build editor saved in `%APPDATA%\Cursor\User\globalStorage\state.vscdb` (opened read-only) and calls the editor’s `https://api2.cursor.sh/aiserver.v1.DashboardService/GetCurrentPeriodUsage` endpoint every 5 minutes. The rail shows the allowance and reset time reported by the editor; the website’s separate monthly usage summary is not used because it can report an unused pool while the editor’s current allowance is partly spent.
 
 Both sources are off by default. Tokens are read only when needed, sent only to their own provider, and never logged. **Automatically renew my Claude sign-in** is a separate option, also off by default. Enable it alongside the Claude saved-sign-in source to keep usage working across access-token expiry and app restarts without repeatedly logging in. It sends the existing refresh token and scopes only to `https://platform.claude.com/v1/oauth/token` and atomically updates Claude Code's existing private credentials file. It preserves unrelated account fields, coordinates with Claude Code's refresh locks and defers to a concurrent login. Turning it off prevents future renewals; a renewal already in flight finishes saving its result to keep the sign-in valid. A revoked, expired or missing refresh token still requires sign-in. Without this option, credentials remain read-only and opening Claude Code can renew them. These endpoints are undocumented and may change or stop working. Anthropic's consumer terms also restrict how Claude sign-ins may be used, so turn the Claude option on only if you accept that risk.
 
+Grok Build was [previously called Cursor](https://grok.com/news/cursor-is-now-grok-build). Upgrades keep existing opt-ins, saved keys and email settings. The [Windows executable](https://docs.grok.com/build/agents-window/enterprise/deployment-patterns) and [team API](https://docs.grok.com/build/agents-window/account/teams/admin-api) still use Cursor names. The old `--provider=cursor` demo argument also works.
+
 ## What it shows
 
-The collapsed rail is designed to stay out of the way. Its fill and compact label show the amount remaining at a glance. By default, Claude's rail shows the **5-hour limit** whenever it is available, with the weekly limit kept in the detail card. If Claude returns only a weekly limit, the rail uses that reading. Codex and Cursor keep their existing limit selection.
+The collapsed rail is designed to stay out of the way. Its fill and compact label show the amount remaining at a glance. By default, Claude's rail shows the **5-hour limit** whenever it is available, with the weekly limit kept in the detail card. If Claude returns only a weekly limit, the rail uses that reading. Codex and Grok Build keep their existing limit selection.
 
 Hover over the rail to open the detail card. The card shows:
 
@@ -51,10 +53,10 @@ While connecting, the rail shows `…`. If usage needs attention it shows an amb
 
 ## Features
 
-- **Codex, Claude and Cursor in one rail:** the rail follows the app in front and shows only that app's usage.
-- **Upgrade-safe integrations:** upgrades preserve existing Claude and Cursor opt-ins, including their saved-sign-in sources. Explicit choices made in the current Settings take precedence over legacy values. New installs keep both integrations off until enabled.
-- **Official app icons:** the Codex and Cursor badges use assets from their official Windows applications.
-- **Claude Code aware:** recognises terminals and editors (Windows Terminal, VS Code, Cursor and others) running Claude Code, and keeps your existing Claude Code status line working.
+- **Codex, Claude and Grok Build in one rail:** the rail follows the app in front and shows only that app's usage.
+- **Upgrade-safe integrations:** upgrades preserve existing Claude and Grok Build opt-ins, including their saved-sign-in sources. Explicit choices made in the current Settings take precedence over legacy values. New installs keep both integrations off until enabled.
+- **App icons:** the Codex badge uses the Windows app icon. Claude and Grok Build use generic badges.
+- **Claude Code aware:** recognises terminals and editors (Windows Terminal, VS Code, Grok Build and others) running Claude Code, and keeps your existing Claude Code status line working.
 - **Remaining usage first:** the default view answers the useful question: how much do I have left?
 - **Complete main-limit details:** inspect the primary and secondary usage windows for the main Codex limit without model-specific clutter.
 - **Compact detail card:** hover to inspect the limit or click to keep the card open.
@@ -86,7 +88,7 @@ For each app you turn on:
 
 - **Codex:** the Microsoft Store Codex desktop app, plus Codex Desktop or a separately installed Codex CLI on `PATH`, signed in with ChatGPT-backed authentication. API-key-only and Bedrock authentication do not provide account usage data.
 - **Claude:** Claude Code signed in with a Claude.ai Pro or Max plan. The rail also appears beside the Claude desktop app. API-key and cloud-provider sign-ins don't report plan limits.
-- **Cursor:** a Cursor team plan and a team Admin API key.
+- **Grok Build:** a Grok Build team plan and a team Admin API key.
 
 ## Install
 
@@ -95,7 +97,7 @@ For each app you turn on:
 1. Open the repository's **Releases** page.
 2. Download `usage-overlay-vX.Y.Z-win-x64-setup.exe`.
 3. Run the installer, then launch **Usage Overlay** from Windows Search.
-4. Focus the Codex desktop app. The rail will appear at its saved position. To add Claude or Cursor, open Settings and turn them on under **Apps**.
+4. Focus the Codex desktop app. The rail will appear at its saved position. To add Claude or Grok Build, open Settings and turn them on under **Apps**.
 
 The app is not code-signed yet. Windows SmartScreen may show a warning on first launch. Review the published SHA-256 checksum before running the file.
 
@@ -130,7 +132,7 @@ Remove either shortcut without touching the application files:
 | Hover over the rail | Temporarily opens usage details |
 | Click the settings gear in the detail card | Opens Settings |
 | Enable Claude’s weekly main number in Settings | Show its weekly usage on the rail and in other-app summaries |
-| Enable “Only follow Codex windows” in Settings | Keep the rail out of Claude and Cursor windows while still tracking their usage |
+| Enable “Only follow Codex windows” in Settings | Keep the rail out of Claude and Grok Build windows while still tracking their usage |
 | Choose “Match Codex colours” in Settings | Use the Codex desktop theme colours when available |
 | Move the pointer away | Closes an unpinned detail card |
 | Click the rail | Pins or unpins usage details |
@@ -183,11 +185,11 @@ The validation message appears at the bottom of the window and moves focus to th
 
 - **Codex:** reads limits through the Codex CLI. On by default.
 - **Claude:** connects Claude Code's status line so Usage Overlay can record your plan limits. Saving with Claude on updates `~/.claude/settings.json` (or `CLAUDE_CONFIG_DIR`). If you already have a status-line command, it keeps running and keeps its output, and Usage Overlay records the limits silently alongside it. If you don't, Claude Code's status line shows a compact `5h 58% left · 7d 81% left`. Turning Claude off, or uninstalling Usage Overlay, restores your previous status line. If you changed the status line yourself in the meantime, yours is left alone.
-- **Cursor (experimental):** enter the email of your Cursor account and a team **Admin API key**. The key is encrypted for your Windows account with DPAPI and stored separately from settings. Usage Overlay reads the matching member's spend every 15 minutes. With a spend limit set, the rail shows the share used; without one, the card shows the amount spent.
+- **Grok Build (experimental):** enter the email of your Grok Build account and a team **Admin API key**. The key is encrypted for your Windows account with DPAPI and stored separately from settings. Usage Overlay reads the matching member's spend every 15 minutes. With a spend limit set, the rail shows the share used; without one, the card shows the amount spent.
 
 ### Visibility
 
-- **Only in these apps:** shows the rail while Codex, Claude, Cursor or a Claude Code window is active, and hides it when you switch away. This is the default.
+- **Only in these apps:** shows the rail while Codex, Claude, Grok Build or a Claude Code window is active, and hides it when you switch away. This is the default.
 - **Across Windows:** keeps the rail at its last position when you switch to another application.
 - **Hide while the app is fullscreen:** removes the rail only while the active app's window fills its monitor.
 - **Pause 15 min:** stages a 15-minute pause. Save to start the pause. Reopen Settings and choose **Resume now** to end it early.
@@ -237,7 +239,7 @@ CLI path and refresh interval changes take effect after the app restarts.
 | Start with Windows | Off |
 | Codex | On |
 | Claude | Off |
-| Cursor | Off |
+| Grok Build | Off |
 | Visibility | Only in these apps |
 | Hide in fullscreen | Off |
 | Position | Right edge |
@@ -265,8 +267,8 @@ CLI path and refresh interval changes take effect after the app restarts.
 | `Disconnected` | Usage Overlay has released its App Server child process for a CLI update. Choose Reconnect Codex CLI when finished. |
 | `Waiting` | Claude is connected, but Claude Code hasn't run its status line yet. Send a message in Claude Code. |
 | `No plan limits` | Claude Code runs the status line but sends no plan limits. Update Claude Code and check `/status` shows a Pro or Max plan. |
-| `Updated 5m ago` | A Claude or Cursor reading and its age. Claude readings older than 15 minutes turn amber. |
-| `Key rejected` | Cursor didn't accept the Admin API key. |
+| `Updated 5m ago` | A Claude or Grok Build reading and its age. Claude readings older than 15 minutes turn amber. |
+| `Key rejected` | Grok Build didn't accept the Admin API key. |
 
 When no current limit is available, the rail remains neutral and shows `--` instead of a percentage.
 
@@ -301,7 +303,7 @@ Claude Code passes session details to its status-line command on every update, i
 
 The overlay watches that file. A terminal stops counting as a Claude Code host when its Claude Code process exits.
 
-### Cursor
+### Grok Build
 
 Every 15 minutes, or when you choose **Refresh usage** (at most once a minute), Usage Overlay sends `POST https://api.cursor.com/teams/spend` with your email as the search term and the Admin API key as Basic authentication. It reads the matching member's on-demand spend, spend limit and billing-cycle start.
 
@@ -319,7 +321,7 @@ For Codex, Usage Overlay requests only rate-limit metadata:
 
 It does not request prompts, responses, conversation history, repository files, browser activity, cookies, passwords, API keys, or Codex authentication files.
 
-For Claude, the status-line relay keeps only plan-limit percentages, reset times, the session ID and process IDs. It discards the rest of the status-line input, such as the working directory, model and transcript path, without storing it. For Cursor, the Admin API key you enter is sent only to `api.cursor.com` and stored only in DPAPI-encrypted form.
+For Claude, the status-line relay keeps only plan-limit percentages, reset times, the session ID and process IDs. It discards the rest of the status-line input, such as the working directory, model and transcript path, without storing it. For Grok Build, the Admin API key you enter is sent only to `api.cursor.com` and stored only in DPAPI-encrypted form.
 
 Codex CLI owns authentication and all account-data network access. Usage Overlay makes an HTTPS request to GitHub only when you explicitly choose **Check for updates**. Separately, optional installation reporting is off by default. Enable **Share optional installation and activity reports** in Settings and select Save to send a random installation ID and app version to `https://haroone.com/api/usage-overlay.php`, at most once per UTC day while the app runs. Disable it and Save to cancel pending requests and stop future reporting. No account, quota, conversation, credentials or logs are included. Previously received reports expire under the retention policy.
 
@@ -334,10 +336,10 @@ Usage Overlay stores settings and logs on your computer. Opting in also creates 
 %LOCALAPPDATA%\UsageOverlay\overlay.log
 %LOCALAPPDATA%\UsageOverlay\claude-usage.json        (Claude on)
 %LOCALAPPDATA%\UsageOverlay\claude-statusline.json   (Claude on: restore point for your status line)
-%LOCALAPPDATA%\UsageOverlay\cursor-admin-key.bin     (Cursor key saved: DPAPI-encrypted)
+%LOCALAPPDATA%\UsageOverlay\cursor-admin-key.bin     (Grok Build key saved: DPAPI-encrypted)
 ```
 
-`settings.json` contains display preferences and your Cursor email. `overlay.log` contains redacted and truncated connection messages. None of these files is uploaded by the app.
+`settings.json` contains display preferences and your Grok Build email. `overlay.log` contains redacted and truncated connection messages. None of these files is uploaded by the app.
 
 Older settings from `%LOCALAPPDATA%\QuotaRail` or `%LOCALAPPDATA%\CodexUsageOverlay` are imported once when no current settings file exists. The old files are left unchanged.
 
@@ -380,10 +382,10 @@ The app retries connection failures automatically. It also refreshes account sta
 
 The terminal is recognised after Claude Code updates its status line in that window. Send a message, then focus the window again. The Claude desktop app is recognised without this step.
 
-### Cursor says `Not found` or `Key rejected`
+### Grok Build says `Not found` or `Key rejected`
 
-- Enter the same email that your Cursor team shows for your account.
-- Ask a team admin to confirm the Admin API key is active. Individual Cursor plans can't create one.
+- Enter the same email that your Grok Build team shows for your account.
+- Ask a team admin to confirm the Admin API key is active. Individual Grok Build plans can't create one.
 
 ### The overlay uses the wrong theme
 
@@ -410,12 +412,12 @@ cd usage-overlay
 
 The solution has two main projects:
 
-- `CodexUsage.Core`: provider model, Codex, Claude and Cursor parsing, calculations, settings, reset formatting, and log redaction.
+- `CodexUsage.Core`: provider model, Codex, Claude and Grok Build parsing, calculations, settings, reset formatting, and log redaction.
 - `UsageOverlay`: WPF interface, usage providers, the Claude Code status-line relay, window tracking, shortcuts, and Windows integration.
 
 ## Demo mode
 
-Demo mode renders the UI with sample Codex, Claude and Cursor usage, without connecting to any of them:
+Demo mode renders the UI with sample Codex, Claude and Grok Build usage, without connecting to any of them:
 
 ```powershell
 dotnet run --project .\src\UsageOverlay\UsageOverlay.csproj `
@@ -444,7 +446,7 @@ Other launch options:
 | `--expanded` | Opens the detail card on launch |
 | `--start-hidden` | Starts with the usage rail manually hidden |
 | `--settings` | Opens Settings on launch |
-| `--provider=claude` | With `--demo`, shows Claude (or `codex`, `cursor`) first |
+| `--provider=claude` | With `--demo`, shows Claude (or `codex`, `grokbuild`) first |
 
 ## Tests
 
@@ -509,7 +511,7 @@ Usage Overlay does not install a Windows service, browser extension, driver, or 
 - Designed for the Microsoft Store Codex desktop package.
 - Claude readings refresh only when Claude Code replies, so usage from Claude.ai or the desktop app appears after your next Claude Code reply.
 - Claude Code status lines run through bash, as they do in Claude Code on Windows.
-- Cursor support is experimental. It depends on Cursor's team Admin API, whose response includes fields beyond its public documentation.
+- Grok Build support is experimental. It depends on Grok Build's team Admin API, whose response includes fields beyond its public documentation.
 - Uses the Codex Desktop bundled CLI when available; otherwise requires a separately installed CLI.
 - Usage is near-real-time, not token-by-token.
 - The executable is not code-signed yet, so SmartScreen may warn on first launch.
@@ -532,6 +534,6 @@ Usage Overlay is independently developed and is not affiliated with or endorsed 
 
 Usage Overlay is released under the [MIT Licence](LICENSE).
 
-Codex, OpenAI, Claude, Anthropic and Cursor are referenced only to describe compatibility.
+Codex, OpenAI, Claude, Anthropic and Grok Build are referenced only to describe compatibility.
 
 Settings are shared across ordinary desktop, packaged-parent and Windows Startup launches. On the first v0.4.4 launch, existing UsageOverlay AppData settings (or the older QuotaRail/CodexUsageOverlay settings) are migrated only if the shared settings file is absent. The first migrated file wins; conflicting old copies are not merged and explicit opt-outs remain authoritative. Original files are retained. Automatic Claude renewal remains off unless already enabled or explicitly selected. Logs, snapshots, encrypted keys and optional reporting identity keep their existing AppData locations.

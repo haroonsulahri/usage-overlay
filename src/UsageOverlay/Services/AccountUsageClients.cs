@@ -144,7 +144,7 @@ public sealed class ClaudeAccountUsageClient : IDisposable
 }
 
 /// <summary>
-/// Unofficial and opt-in: reads the access token the Cursor editor saved in its local
+/// Unofficial and opt-in: reads the access token the Grok Build editor saved in its local
 /// state database. The database is opened read-only and the token is never stored.
 /// </summary>
 internal static class CursorLocalSession
@@ -161,7 +161,7 @@ internal static class CursorLocalSession
         problem = string.Empty;
         if (!File.Exists(DatabasePath))
         {
-            problem = "Sign in to the Cursor editor on this PC, then refresh.";
+            problem = "Sign in to the Grok Build editor on this PC, then refresh.";
             return false;
         }
 
@@ -188,13 +188,13 @@ internal static class CursorLocalSession
         }
         catch (SqliteException)
         {
-            problem = "Couldn’t read Cursor’s saved sign-in. Retrying…";
+            problem = "Couldn’t read Grok Build’s saved sign-in. Retrying…";
             return false;
         }
 
         if (token.Length == 0)
         {
-            problem = "Sign in to the Cursor editor on this PC, then refresh.";
+            problem = "Sign in to the Grok Build editor on this PC, then refresh.";
             return false;
         }
 
