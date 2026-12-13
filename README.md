@@ -34,7 +34,7 @@ Both sources are off by default. Tokens are read only when needed, sent only to 
 
 ## What it shows
 
-The collapsed rail is designed to stay out of the way. Its fill and compact label show the amount remaining at a glance. Claude's rail shows the **5-hour limit** whenever it is available, with the weekly limit kept in the detail card. If Claude returns only a weekly limit, the rail uses that reading. Codex and Cursor keep their existing limit selection.
+The collapsed rail is designed to stay out of the way. Its fill and compact label show the amount remaining at a glance. By default, Claude's rail shows the **5-hour limit** whenever it is available, with the weekly limit kept in the detail card. If Claude returns only a weekly limit, the rail uses that reading. Codex and Cursor keep their existing limit selection.
 
 Hover over the rail to open the detail card. The card shows:
 
@@ -128,6 +128,10 @@ Remove either shortcut without touching the application files:
 | Action | Result |
 | --- | --- |
 | Hover over the rail | Temporarily opens usage details |
+| Click the settings gear in the detail card | Opens Settings |
+| Enable Claude’s weekly main number in Settings | Show its weekly usage on the rail and in other-app summaries |
+| Enable “Only follow Codex windows” in Settings | Keep the rail out of Claude and Cursor windows while still tracking their usage |
+| Choose “Match Codex colours” in Settings | Use the Codex desktop theme colours when available |
 | Move the pointer away | Closes an unpinned detail card |
 | Click the rail | Pins or unpins usage details |
 | Click the card's close button | Closes only the detail card |

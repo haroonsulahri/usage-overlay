@@ -63,6 +63,7 @@ public partial class SettingsWindow : Window
         StartAutomaticallyCheckBox.IsEnabled = _startupSupported;
         CodexEnabledCheckBox.IsChecked = _settings.CodexEnabled;
         ClaudeEnabledCheckBox.IsChecked = _settings.ClaudeEnabled;
+        ClaudeWeeklyPrimaryCheckBox.IsChecked = _settings.ClaudeWeeklyPrimary;
         ClaudeStatusLineCheckBox.IsChecked = _settings.ClaudeStatusLineEnabled;
         ClaudeAccountUsageCheckBox.IsChecked = _settings.ClaudeAccountUsageEnabled;
         ClaudeAutomaticRenewalCheckBox.IsChecked = _settings.ClaudeAutomaticRenewalEnabled;
@@ -73,6 +74,7 @@ public partial class SettingsWindow : Window
         _removeCursorKeyPending = false;
         UpdateCursorControls();
         CodexOnlyVisibilityRadio.IsChecked = _settings.ShowOnlyWhenCodexActive;
+        OverlayOnlyOnCodexCheckBox.IsChecked = _settings.OverlayOnlyOnCodex;
         AcrossWindowsVisibilityRadio.IsChecked = !_settings.ShowOnlyWhenCodexActive;
         FollowMonitorsCheckBox.IsChecked = _settings.FollowCodexAcrossMonitors;
         HideFullscreenCheckBox.IsChecked = _settings.HideInFullscreen;
@@ -84,6 +86,7 @@ public partial class SettingsWindow : Window
         SystemThemeRadio.IsChecked = _settings.Theme == AppTheme.System;
         DarkThemeRadio.IsChecked = _settings.Theme == AppTheme.Dark;
         LightThemeRadio.IsChecked = _settings.Theme == AppTheme.Light;
+        CodexThemeRadio.IsChecked = _settings.Theme == AppTheme.Codex;
         RemainingPrimaryRadio.IsChecked = _settings.PrimaryDisplay == PrimaryUsageDisplay.Remaining;
         UsedPrimaryRadio.IsChecked = _settings.PrimaryDisplay == PrimaryUsageDisplay.Used;
         RightEdgeRadio.IsChecked = _settings.Placement == HorizontalPlacement.RightEdge;
@@ -99,7 +102,7 @@ public partial class SettingsWindow : Window
 
     private void ThemeRadio_OnClick(object sender, RoutedEventArgs eventArgs)
     {
-        var theme = LightThemeRadio.IsChecked == true
+        var theme = CodexThemeRadio.IsChecked == true ? AppTheme.Codex : LightThemeRadio.IsChecked == true
             ? AppTheme.Light
             : DarkThemeRadio.IsChecked == true
                 ? AppTheme.Dark
@@ -180,6 +183,14 @@ public partial class SettingsWindow : Window
         ValidationText.Text = string.Empty;
         SavedStatusText.Text = string.Empty;
 
+        if (CodexOnlyVisibilityRadio.IsChecked == true && OverlayOnlyOnCodexCheckBox.IsChecked == true &&
+            CodexEnabledCheckBox.IsChecked != true)
+        {
+            ValidationText.Text = "Enable Codex or clear Only follow Codex windows.";
+            OverlayOnlyOnCodexCheckBox.Focus();
+            return;
+        }
+
         var cursorEnabled = CursorEnabledCheckBox.IsChecked == true;
         var cursorAccountUsage = CursorAccountUsageCheckBox.IsChecked == true;
         var cursorEmail = CursorEmailTextBox.Text.Trim();
@@ -242,7 +253,7 @@ public partial class SettingsWindow : Window
             ? PrimaryUsageDisplay.Used
             : PrimaryUsageDisplay.Remaining;
 
-        var theme = LightThemeRadio.IsChecked == true
+        var theme = CodexThemeRadio.IsChecked == true ? AppTheme.Codex : LightThemeRadio.IsChecked == true
             ? AppTheme.Light
             : DarkThemeRadio.IsChecked == true
                 ? AppTheme.Dark
@@ -256,8 +267,10 @@ public partial class SettingsWindow : Window
             VerticalOffset = _pendingVerticalOffset,
             HideInFullscreen = HideFullscreenCheckBox.IsChecked == true,
             ShowOnlyWhenCodexActive = CodexOnlyVisibilityRadio.IsChecked == true,
+            OverlayOnlyOnCodex = OverlayOnlyOnCodexCheckBox.IsChecked == true,
             CodexEnabled = CodexEnabledCheckBox.IsChecked == true,
             ClaudeEnabled = ClaudeEnabledCheckBox.IsChecked == true,
+            ClaudeWeeklyPrimary = ClaudeWeeklyPrimaryCheckBox.IsChecked == true,
             ClaudeStatusLineEnabled = ClaudeStatusLineCheckBox.IsChecked == true,
             ClaudeAccountUsageEnabled = ClaudeAccountUsageCheckBox.IsChecked == true,
             ClaudeAutomaticRenewalEnabled = ClaudeAutomaticRenewalCheckBox.IsChecked == true,

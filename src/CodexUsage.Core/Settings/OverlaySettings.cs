@@ -6,7 +6,8 @@ public enum AppTheme
 {
     System,
     Dark,
-    Light
+    Light,
+    Codex
 }
 
 public enum HorizontalPlacement
@@ -70,10 +71,14 @@ public sealed record OverlaySettings
     /// <summary>Shows the rail only while a supported app (Codex, Claude or Cursor) is active.</summary>
     public bool ShowOnlyWhenCodexActive { get; init; } = true;
 
+    public bool OverlayOnlyOnCodex { get; init; }
+
     public bool CodexEnabled { get; init; } = true;
 
     /// <summary>Tracks Claude usage. The sources below decide where readings come from.</summary>
     public bool ClaudeEnabled { get; init; }
+
+    public bool ClaudeWeeklyPrimary { get; init; }
 
     /// <summary>Official source: Claude Code's status line reports plan limits after each reply.</summary>
     public bool ClaudeStatusLineEnabled { get; init; } = true;
