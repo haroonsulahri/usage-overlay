@@ -16,7 +16,7 @@ public partial class SettingsWindow : Window
 {
     private const double NudgeAmount = 20;
 
-    private readonly Func<SettingsSaveRequest, Task<string>> _saveSettings;
+    private readonly Func<SettingsSaveRequest, Task<SettingsSaveResult>> _saveSettings;
     private readonly Action _openLogs;
     private readonly bool _startupSupported;
     private bool _hasCursorKey;
@@ -35,7 +35,7 @@ public partial class SettingsWindow : Window
         bool startAutomatically,
         bool startupSupported,
         ProviderSettingsStatus providerStatus,
-        Func<SettingsSaveRequest, Task<string>> saveSettings,
+        Func<SettingsSaveRequest, Task<SettingsSaveResult>> saveSettings,
         Action openLogs)
     {
         InitializeComponent();
@@ -291,10 +291,10 @@ public partial class SettingsWindow : Window
 
         _isSaving = true;
         SavedStatusText.Text = "Saving…";
-        string providerMessage;
+        SettingsSaveResult result;
         try
         {
-            providerMessage = await _saveSettings(request);
+            result = await _saveSettings(request);
         }
         finally
         {
@@ -306,15 +306,24 @@ public partial class SettingsWindow : Window
             return;
         }
 
+        ValidationText.Text = result.Error;
+        if (!result.Saved)
+        {
+            SavedStatusText.Text = string.Empty;
+            return;
+        }
+
         _settings = updated;
-        _hasCursorKey = request.NewCursorKey is not null || (_hasCursorKey && !request.RemoveCursorKey);
+        _hasCursorKey = result.HasCursorKey;
         _removeCursorKeyPending = false;
         CursorKeyPasswordBox.Clear();
         UpdateCursorControls();
         var savedText = requiresRestart
             ? "Saved. Restart Usage Overlay to use the new CLI path or refresh time."
             : $"Saved at {DateTime.Now:t}.";
-        SavedStatusText.Text = providerMessage.Length > 0 ? $"{savedText} {providerMessage}" : savedText;
+        SavedStatusText.Text = result.Error.Length == 0
+            ? $"{savedText} {result.Message}".TrimEnd()
+            : $"Settings saved with errors. {result.Message}".TrimEnd();
     }
 
     private void CursorEnabledCheckBox_OnChanged(object sender, RoutedEventArgs eventArgs) => UpdateCursorControls();
@@ -490,6 +499,8 @@ public sealed record ProviderSettingsStatus(
     string Cursor,
     bool HasCursorKey,
     string ClaudeSettingsPath);
+
+public sealed record SettingsSaveResult(bool Saved, bool HasCursorKey, string Error, string Message = "");
 
 public sealed record SettingsSaveRequest(
     OverlaySettings Settings,

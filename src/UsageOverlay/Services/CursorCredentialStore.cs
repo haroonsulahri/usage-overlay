@@ -37,22 +37,42 @@ public sealed class CursorCredentialStore
         }
     }
 
-    public void Save(string key)
+    public bool TryUpdate(string? key, bool remove)
+    {
+        try
+        {
+            if (remove)
+            {
+                File.Delete(_path);
+            }
+            else if (!string.IsNullOrWhiteSpace(key))
+            {
+                Save(key);
+            }
+            return true;
+        }
+        catch (Exception exception) when (
+            exception is IOException or UnauthorizedAccessException or CryptographicException)
+        {
+            return false;
+        }
+    }
+
+    private void Save(string key)
     {
         var protectedBytes = ProtectedData.Protect(
             Encoding.UTF8.GetBytes(key.Trim()),
             Entropy,
             DataProtectionScope.CurrentUser);
         var temporaryPath = _path + ".tmp";
-        File.WriteAllBytes(temporaryPath, protectedBytes);
-        File.Move(temporaryPath, _path, overwrite: true);
-    }
-
-    public void Delete()
-    {
-        if (File.Exists(_path))
+        try
         {
-            File.Delete(_path);
+            File.WriteAllBytes(temporaryPath, protectedBytes);
+            File.Move(temporaryPath, _path, overwrite: true);
+        }
+        finally
+        {
+            if (File.Exists(temporaryPath)) File.Delete(temporaryPath);
         }
     }
 }

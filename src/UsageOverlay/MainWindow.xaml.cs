@@ -1646,38 +1646,32 @@ public partial class MainWindow : Window
             _claude.Integration.SettingsPath);
     }
 
-    private async Task<string> ApplySettingsFromWindowAsync(SettingsSaveRequest request)
+    private async Task<SettingsSaveResult> ApplySettingsFromWindowAsync(SettingsSaveRequest request)
     {
         var previous = _settings;
-        _settings = request.Settings.Normalize();
+        var updated = request.Settings.Normalize();
+        if (!_settingsStore.Save(updated))
+        {
+            return new(false, _cursorCredentials.HasKey, "Could not save settings. Check folder permissions and available disk space, then retry.");
+        }
+
+        _settings = updated;
         ThemeManager.Instance.ApplyTheme(_settings.Theme);
         UpdateTrayMenuTheme();
-        _ = _startupShortcutManager.SetEnabled(request.StartAutomatically);
+        var errors = new List<string>();
+        if (_startupShortcutManager.IsSupported && !_startupShortcutManager.SetEnabled(request.StartAutomatically))
+        {
+            errors.Add("Windows startup could not be updated.");
+        }
         _fixedPlacementBounds = _settings.FollowCodexAcrossMonitors ? null : _lastBounds;
-        PersistSettings();
         UpdateUsageReporting();
 
         var messages = new List<string>();
-        var cursorKeyChanged = false;
-        try
+        var cursorKeyChanged = request.RemoveCursorKey || !string.IsNullOrWhiteSpace(request.NewCursorKey);
+        if (cursorKeyChanged && !_cursorCredentials.TryUpdate(request.NewCursorKey, request.RemoveCursorKey))
         {
-            if (request.RemoveCursorKey)
-            {
-                _cursorCredentials.Delete();
-                cursorKeyChanged = true;
-            }
-            else if (!string.IsNullOrWhiteSpace(request.NewCursorKey))
-            {
-                _cursorCredentials.Save(request.NewCursorKey);
-                cursorKeyChanged = true;
-            }
-        }
-        catch (Exception exception) when (
-            exception is System.IO.IOException or UnauthorizedAccessException or
-                System.Security.Cryptography.CryptographicException)
-        {
-            messages.Add("The Cursor key couldn’t be saved.");
-            _logger.Error($"Could not update the Cursor key: {exception.Message}");
+            cursorKeyChanged = false;
+            errors.Add(request.RemoveCursorKey ? "Could not remove the Cursor key." : "Could not save the Cursor key.");
         }
 
         if (_options.DemoPercent is null)
@@ -1691,9 +1685,7 @@ public partial class MainWindow : Window
                 await _codex.StopAsync();
             }
 
-            if (_settings.ClaudeEnabled != previous.ClaudeEnabled ||
-                _settings.ClaudeStatusLineEnabled != previous.ClaudeStatusLineEnabled ||
-                _settings.ClaudeAccountUsageEnabled != previous.ClaudeAccountUsageEnabled)
+            if (_settings.ClaudeSourceChanged(previous))
             {
                 messages.Add(await _claude.ApplyAsync(
                     _settings.ClaudeEnabled,
@@ -1729,7 +1721,8 @@ public partial class MainWindow : Window
         UpdateTrayText();
         UpdateConnectionMenuLabels();
         UpdateWindowPosition();
-        return string.Join(" ", messages.Where(message => message.Length > 0));
+        return new(true, _cursorCredentials.HasKey, string.Join(" ", errors),
+            string.Join(" ", messages.Where(message => message.Length > 0)));
     }
 
     private void PersistSettings()

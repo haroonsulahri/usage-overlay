@@ -22,12 +22,28 @@ internal static class SettingsPersistenceSpecs
                 "Migration preserves renewal opt-in, enabled source and placement");
             Check(!migrated.UsageReportingEnabled, "Migration preserves reporting opt-out");
             Check(packaged.Load() == migrated, "Different launch contexts read the same canonical settings");
-            packaged.Save(migrated with { ClaudeAutomaticRenewalEnabled = false });
+            var disabled = migrated with { ClaudeAutomaticRenewalEnabled = false };
+            Check(migrated.ClaudeSourceChanged(disabled) && disabled.ClaudeSourceChanged(migrated),
+                "Renewal-only changes reconfigure Claude in both directions");
+            Check(!migrated.ClaudeSourceChanged(migrated), "Unchanged sources do not restart Claude");
+            var blocked = new OverlaySettingsStore(logger, Path.Combine(desktopLegacy, "settings.json"), []);
+            Check(!blocked.Save(migrated), "A file blocking the settings directory reports a failed save");
+            Check(packaged.Save(disabled), "A successful save is reported");
             Check(!desktop.Load().ClaudeAutomaticRenewalEnabled, "Explicit opt-out survives relaunch and older opted-in settings");
             desktop.Save(migrated);
             Check(new OverlaySettingsStore(logger, canonical, [packagedLegacy]).Load().ClaudeAutomaticRenewalEnabled,
                 "Saved renewal opt-in survives a fresh store with conflicting legacy settings");
             Check(File.Exists(desktopLegacy) && File.Exists(packagedLegacy), "Migration retains original settings files");
+            var keyPath = Path.Combine(root, "test-key.bin");
+            var credentials = new UsageOverlay.Services.CursorCredentialStore(keyPath);
+            Check(credentials.TryUpdate("test-only", false) && credentials.HasKey, "Test key saved");
+            using (File.Open(keyPath, FileMode.Open, FileAccess.Read, FileShare.None))
+            {
+                Check(!credentials.TryUpdate("replacement", false) && credentials.HasKey, "Locked key replacement fails");
+                Check(!credentials.TryUpdate(null, true) && credentials.HasKey, "Failed removal retains key status");
+            }
+            Check(credentials.Read() == "test-only", "Failed changes preserve the original key");
+            Check(credentials.TryUpdate(null, true) && !credentials.HasKey, "Successful removal clears key status");
             var clean = new OverlaySettingsStore(logger, Path.Combine(root, "clean", "settings.json"), []);
             Check(!clean.Load().ClaudeAutomaticRenewalEnabled, "New installations do not silently opt in");
             var old = new OverlaySettingsStore(logger, Path.Combine(root, "old", "settings.json"), [packagedLegacy]);

@@ -84,6 +84,12 @@ public sealed record OverlaySettings
     /// <summary>Separately opt-in: renew and atomically update Claude Code's saved OAuth credentials.</summary>
     public bool ClaudeAutomaticRenewalEnabled { get; init; }
 
+    public bool ClaudeSourceChanged(OverlaySettings previous) =>
+        ClaudeEnabled != previous.ClaudeEnabled ||
+        ClaudeStatusLineEnabled != previous.ClaudeStatusLineEnabled ||
+        ClaudeAccountUsageEnabled != previous.ClaudeAccountUsageEnabled ||
+        ClaudeAutomaticRenewalEnabled != previous.ClaudeAutomaticRenewalEnabled;
+
     /// <summary>Reads Cursor team spend through the Admin API. Experimental.</summary>
     public bool CursorEnabled { get; init; }
 
