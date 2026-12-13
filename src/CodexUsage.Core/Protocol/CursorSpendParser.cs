@@ -14,7 +14,7 @@ public sealed record CursorMemberSpend(
     DateTimeOffset? CycleStart);
 
 /// <summary>
-/// Parses the Cursor Admin API <c>POST /teams/spend</c> response for one member. The live
+/// Parses the Grok Build Admin API <c>POST /teams/spend</c> response for one member. The live
 /// schema has more fields than the public docs, so every field except the email match
 /// and <c>spendCents</c> is optional.
 /// </summary>

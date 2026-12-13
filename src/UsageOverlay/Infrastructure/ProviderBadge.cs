@@ -17,18 +17,18 @@ public static class ProviderBadge
     private static readonly System.Windows.Media.Color ClaudeColor = System.Windows.Media.Color.FromRgb(0xD9, 0x77, 0x57);
     private static readonly System.Windows.Media.Color CursorColor = System.Windows.Media.Color.FromRgb(0x14, 0x12, 0x0B);
 
-    // Terminal prompt, eight-point spark, and isometric cube, on a 10x10 grid.
+    // Terminal prompt, eight-point spark, and a generic G, on a 10x10 grid.
     private static readonly Geometry CodexGlyph = Geometry.Parse("M 1.5,2.5 L 4.5,5 L 1.5,7.5 M 5.5,8 L 9,8");
     private static readonly Geometry ClaudeGlyph = Geometry.Parse(
         "M 5,0.5 L 5,9.5 M 0.5,5 L 9.5,5 M 1.8,1.8 L 8.2,8.2 M 8.2,1.8 L 1.8,8.2");
     private static readonly Geometry CursorGlyph = Geometry.Parse(
-        "M 5,0.8 L 9,3 L 9,7.5 L 5,9.7 L 1,7.5 L 1,3 Z M 1,3 L 5,5.2 L 9,3 M 5,5.2 L 5,9.7");
+        "M 8.2,2.1 A 4,4 0 1 0 9,5 L 5,5");
 
     private static readonly Dictionary<UsageProviderKind, ImageSource?> Logos = new();
 
     public static Border Create(UsageProviderKind provider, double size)
     {
-        if (LoadLogo(provider) is { } logo)
+        if (provider != UsageProviderKind.Cursor && LoadLogo(provider) is { } logo)
         {
             var image = new System.Windows.Controls.Image
             {

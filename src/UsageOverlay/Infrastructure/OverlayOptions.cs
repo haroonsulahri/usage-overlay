@@ -37,6 +37,13 @@ public sealed record OverlayOptions(
                 continue;
             }
 
+            if (string.Equals(argument, "--provider=grokbuild", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(argument, "--provider=grok-build", StringComparison.OrdinalIgnoreCase))
+            {
+                demoProvider = UsageProviderKind.Cursor;
+                continue;
+            }
+
             if (argument.StartsWith("--provider=", StringComparison.OrdinalIgnoreCase) &&
                 Enum.TryParse<UsageProviderKind>(argument["--provider=".Length..], ignoreCase: true, out var provider) &&
                 Enum.IsDefined(provider))

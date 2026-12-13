@@ -10,6 +10,7 @@
 
 ### Changed
 
+- Show Grok Build in place of Cursor while preserving existing settings and saved keys.
 - Move the usage detail card closer to the rail.
 - Optional Codex desktop colour matching.
 

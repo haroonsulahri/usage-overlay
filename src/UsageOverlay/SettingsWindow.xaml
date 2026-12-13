@@ -318,7 +318,7 @@
                 <TextBlock Margin="0,5,0,0"
                            Foreground="{DynamicResource OverlayMutedBrush}"
                            FontSize="{StaticResource OverlayTextBody}">
-                    <Run Text="Codex, Claude and Cursor usage at a glance. Built by " />
+                    <Run Text="Codex, Claude and Grok Build usage at a glance. Built by " />
                     <Hyperlink NavigateUri="https://haroone.com"
                                Foreground="{DynamicResource OverlayNormalBrush}"
                                RequestNavigate="HarooneLink_OnRequestNavigate"
@@ -398,25 +398,25 @@
 
                             <CheckBox x:Name="CursorEnabledCheckBox"
                                       Margin="0,14,0,0"
-                                      Content="Cursor (experimental)"
+                                      Content="Grok Build (experimental)"
                                       Style="{StaticResource SettingsCheckStyle}"
                                       Checked="CursorEnabledCheckBox_OnChanged"
                                       Unchecked="CursorEnabledCheckBox_OnChanged" />
-                            <TextBlock Text="Shows how much of your Cursor plan you’ve used this billing cycle."
+                            <TextBlock Text="Shows how much of your Grok Build plan you’ve used this billing cycle."
                                        Style="{StaticResource HelpTextStyle}" />
                             <StackPanel x:Name="CursorDetailsPanel" Margin="22,0,0,0" Visibility="Collapsed">
                                 <CheckBox x:Name="CursorAccountUsageCheckBox"
-                                          Content="Read usage from my Cursor sign-in (unofficial)"
+                                          Content="Read usage from my Grok Build sign-in (unofficial)"
                                           Style="{StaticResource SettingsCheckStyle}"
                                           Checked="CursorEnabledCheckBox_OnChanged"
                                           Unchecked="CursorEnabledCheckBox_OnChanged" />
                                 <TextBlock Margin="22,3,0,0"
-                                           Text="Works with individual plans. Every 5 minutes it reads the sign-in the Cursor editor saved on this PC and calls the private endpoint behind Cursor’s usage dashboard. Cursor may change this without notice."
+                                           Text="Works with individual plans. Every 5 minutes it reads the sign-in the Grok Build editor saved on this PC and calls the private endpoint behind Grok Build’s usage dashboard. Grok Build may change this without notice."
                                            Style="{StaticResource HelpTextStyle}" />
                                 <StackPanel x:Name="CursorAdminPanel">
-                                    <TextBlock Text="Or use a team Admin API key (official, for team admins). Your Cursor account email:" TextWrapping="Wrap" Style="{StaticResource FieldLabelStyle}" />
+                                    <TextBlock Text="Or use a team Admin API key (official, for team admins). Your Grok Build account email:" TextWrapping="Wrap" Style="{StaticResource FieldLabelStyle}" />
                                     <TextBox x:Name="CursorEmailTextBox"
-                                             AutomationProperties.Name="Cursor account email"
+                                             AutomationProperties.Name="Grok Build account email"
                                              Style="{StaticResource SettingsTextBoxStyle}" />
                                     <TextBlock Text="Team Admin API key" Style="{StaticResource FieldLabelStyle}" />
                                     <Grid>
@@ -425,7 +425,7 @@
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
                                         <PasswordBox x:Name="CursorKeyPasswordBox"
-                                                     AutomationProperties.Name="Cursor Admin API key"
+                                                     AutomationProperties.Name="Grok Build Admin API key"
                                                      Style="{StaticResource SettingsPasswordBoxStyle}" />
                                         <Button x:Name="RemoveCursorKeyButton"
                                                 Grid.Column="1"
@@ -471,7 +471,7 @@
                                       IsEnabled="{Binding IsChecked, ElementName=CodexOnlyVisibilityRadio}"
                                       Style="{StaticResource SettingsCheckStyle}" />
                             <TextBlock Margin="22,3,0,0"
-                                       Text="Claude and Cursor usage can still appear in the Codex detail card."
+                                       Text="Claude and Grok Build usage can still appear in the Codex detail card."
                                        Style="{StaticResource HelpTextStyle}" />
                             <CheckBox x:Name="HideFullscreenCheckBox"
                                       Content="Hide while the app is fullscreen"
@@ -730,10 +730,10 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock x:Name="ValidationText"
+                    <TextBlock x:Name="ValidationText" TextWrapping="Wrap" Margin="0,0,8,0"
                                Foreground="{DynamicResource OverlayCriticalBrush}"
                                FontSize="{StaticResource OverlayTextSmall}" />
-                    <TextBlock x:Name="SavedStatusText"
+                    <TextBlock x:Name="SavedStatusText" TextWrapping="Wrap" Margin="0,0,8,0"
                                Foreground="{DynamicResource OverlayNormalBrush}"
                                FontSize="{StaticResource OverlayTextSmall}" />
                 </StackPanel>

@@ -68,7 +68,7 @@ public sealed record OverlaySettings
 
     public bool HideInFullscreen { get; init; }
 
-    /// <summary>Shows the rail only while a supported app (Codex, Claude or Cursor) is active.</summary>
+    /// <summary>Shows the rail only while a supported app (Codex, Claude or Grok Build) is active.</summary>
     public bool ShowOnlyWhenCodexActive { get; init; } = true;
 
     public bool OverlayOnlyOnCodex { get; init; }
@@ -95,12 +95,12 @@ public sealed record OverlaySettings
         ClaudeAccountUsageEnabled != previous.ClaudeAccountUsageEnabled ||
         ClaudeAutomaticRenewalEnabled != previous.ClaudeAutomaticRenewalEnabled;
 
-    /// <summary>Reads Cursor team spend through the Admin API. Experimental.</summary>
+    /// <summary>Reads Grok Build team spend through the Admin API. Experimental.</summary>
     public bool CursorEnabled { get; init; }
 
     public string CursorAccountEmail { get; init; } = string.Empty;
 
-    /// <summary>Unofficial source: Cursor's dashboard usage, using the editor's saved sign-in.</summary>
+    /// <summary>Unofficial source: Grok Build's dashboard usage, using the editor's saved sign-in.</summary>
     public bool CursorAccountUsageEnabled { get; init; }
 
     public bool FollowCodexAcrossMonitors { get; init; } = true;

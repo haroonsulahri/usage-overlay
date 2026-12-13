@@ -11,9 +11,9 @@ using UsageOverlay.Infrastructure;
 namespace UsageOverlay.Services;
 
 /// <summary>
-/// Experimental Cursor usage. By default it uses the official team Admin API
+/// Experimental Grok Build usage. By default it uses the official team Admin API
 /// (<c>POST /teams/spend</c>) with an admin key. In opt-in account mode it reads the
-/// editor's saved sign-in and the private endpoint behind Cursor's usage dashboard.
+/// editor's saved sign-in and the private endpoint behind Grok Build's usage dashboard.
 /// </summary>
 public sealed class CursorUsageProvider : UsageProvider
 {
@@ -103,14 +103,14 @@ public sealed class CursorUsageProvider : UsageProvider
         var email = Email.Trim();
         if (string.IsNullOrWhiteSpace(key) || email.Length == 0)
         {
-            Publish(Unavailable("Set up", "Add your Cursor email and a team Admin API key in Settings."));
+            Publish(Unavailable("Set up", "Add your Grok Build email and a team Admin API key in Settings."));
             return;
         }
 
         _lastFetch = DateTimeOffset.UtcNow;
         if (_lastReading is null)
         {
-            Publish(ProviderUsageState.Connecting(UsageProviderKind.Cursor, "Reading Cursor team spend…"));
+            Publish(ProviderUsageState.Connecting(UsageProviderKind.Cursor, "Reading Grok Build team spend…"));
         }
 
         try
@@ -126,14 +126,14 @@ public sealed class CursorUsageProvider : UsageProvider
             if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
             {
                 _lastReading = null;
-                Publish(Unavailable("Key rejected", "Cursor rejected the Admin API key. Check it in Settings."));
-                _logger.Error($"Cursor Admin API returned {(int)response.StatusCode}.");
+                Publish(Unavailable("Key rejected", "Grok Build rejected the Admin API key. Check it in Settings."));
+                _logger.Error($"Grok Build Admin API returned {(int)response.StatusCode}.");
                 return;
             }
 
             if (!response.IsSuccessStatusCode)
             {
-                PublishFailure($"Cursor returned HTTP {(int)response.StatusCode}.");
+                PublishFailure($"Grok Build returned HTTP {(int)response.StatusCode}.");
                 return;
             }
 
@@ -141,18 +141,18 @@ public sealed class CursorUsageProvider : UsageProvider
             if (!CursorSpendParser.TryParse(json, email, out var spend))
             {
                 _lastReading = null;
-                Publish(Unavailable("Not found", $"No Cursor team member matches {email}."));
+                Publish(Unavailable("Not found", $"No Grok Build team member matches {email}."));
                 return;
             }
 
             _lastReading = CursorSpendParser.ToState(spend, DateTimeOffset.UtcNow);
             Publish(_lastReading);
-            _logger.Info("Cursor usage updated.");
+            _logger.Info("Grok Build usage updated.");
         }
         catch (Exception exception) when (
             (exception is HttpRequestException or TaskCanceledException) && !cancellationToken.IsCancellationRequested)
         {
-            PublishFailure($"Couldn’t reach Cursor: {exception.Message}");
+            PublishFailure($"Couldn’t reach Grok Build: {exception.Message}");
         }
     }
 
@@ -168,21 +168,21 @@ public sealed class CursorUsageProvider : UsageProvider
         if (!JwtClaims.TryRead(token, out _, out var expiresAt))
         {
             _lastReading = null;
-            Publish(Unavailable("Sign in", "Cursor’s saved sign-in isn’t readable. Sign in to Cursor again."));
+            Publish(Unavailable("Sign in", "Grok Build’s saved sign-in isn’t readable. Sign in to Grok Build again."));
             return;
         }
 
         if (expiresAt is { } expiry && expiry <= DateTimeOffset.UtcNow)
         {
             _lastReading = null;
-            Publish(Unavailable("Sign in", "Cursor’s saved sign-in has expired. Open Cursor to refresh it."));
+            Publish(Unavailable("Sign in", "Grok Build’s saved sign-in has expired. Open Grok Build to refresh it."));
             return;
         }
 
         _lastFetch = DateTimeOffset.UtcNow;
         if (_lastReading is null)
         {
-            Publish(ProviderUsageState.Connecting(UsageProviderKind.Cursor, "Reading Cursor usage…"));
+            Publish(ProviderUsageState.Connecting(UsageProviderKind.Cursor, "Reading Grok Build usage…"));
         }
 
         try
@@ -199,32 +199,32 @@ public sealed class CursorUsageProvider : UsageProvider
             if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
             {
                 _lastReading = null;
-                Publish(Unavailable("Sign in", "Cursor didn’t accept the saved sign-in. Open Cursor to refresh it."));
-                _logger.Error("Cursor account usage was rejected.");
+                Publish(Unavailable("Sign in", "Grok Build didn’t accept the saved sign-in. Open Grok Build to refresh it."));
+                _logger.Error("Grok Build account usage was rejected.");
                 return;
             }
 
             if (!response.IsSuccessStatusCode)
             {
-                PublishFailure($"Cursor editor usage returned HTTP {(int)response.StatusCode}.");
+                PublishFailure($"Grok Build editor usage returned HTTP {(int)response.StatusCode}.");
                 return;
             }
 
             var json = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
             if (!CursorAccountUsageParser.TryParse(json, DateTimeOffset.UtcNow, out var state))
             {
-                PublishFailure("Cursor’s usage response has changed; this unofficial source may need an update.");
+                PublishFailure("Grok Build’s usage response has changed; this unofficial source may need an update.");
                 return;
             }
 
             _lastReading = state;
             Publish(state);
-            _logger.Info("Cursor editor usage updated from the saved sign-in.");
+            _logger.Info("Grok Build editor usage updated from the saved sign-in.");
         }
         catch (Exception exception) when (
             (exception is HttpRequestException or TaskCanceledException) && !cancellationToken.IsCancellationRequested)
         {
-            PublishFailure($"Couldn’t reach Cursor: {exception.Message}");
+            PublishFailure($"Couldn’t reach Grok Build: {exception.Message}");
         }
     }
 
@@ -237,7 +237,7 @@ public sealed class CursorUsageProvider : UsageProvider
                 Connection = ProviderConnection.Stale,
                 Detail = "Couldn’t refresh. Showing the last reading."
             }
-            : Unavailable("Couldn’t connect", "Couldn’t load Cursor usage. Retrying…"));
+            : Unavailable("Couldn’t connect", "Couldn’t load Grok Build usage. Retrying…"));
     }
 
     private static ProviderUsageState Unavailable(string status, string detail) =>

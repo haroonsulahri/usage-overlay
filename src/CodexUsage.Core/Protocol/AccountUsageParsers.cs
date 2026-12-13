@@ -8,7 +8,7 @@ namespace CodexUsage.Core.Protocol;
 
 /// <summary>
 /// Parsers for the unofficial, opt-in account sources: the endpoints behind the Claude
-/// and Cursor usage pages, authenticated with the sign-in each app saves locally.
+/// and Grok Build usage pages, authenticated with the sign-in each app saves locally.
 /// These formats are undocumented, so every field is optional.
 /// </summary>
 public static class ClaudeAccountUsageParser
@@ -93,7 +93,7 @@ public static class ClaudeAccountUsageParser
 public static class CursorAccountUsageParser
 {
     /// <summary>
-    /// Parses Cursor's dashboard usage (<c>cursor.com/api/usage-summary</c>) or the editor's
+    /// Parses Grok Build's dashboard usage (<c>cursor.com/api/usage-summary</c>) or the editor's
     /// <c>GetCurrentPeriodUsage</c> response into a state for the rail.
     /// </summary>
     public static bool TryParse(string json, DateTimeOffset now, out ProviderUsageState state)
@@ -165,7 +165,7 @@ public static class CursorAccountUsageParser
                 UsageProviderKind.Cursor,
                 ProviderConnection.Live,
                 Formatting.RelativeTimeFormatter.FormatAge(now, now),
-                windows.Length == 0 ? "Cursor didn’t report a usage percentage for this plan." : string.Empty,
+                windows.Length == 0 ? "Grok Build didn’t report a usage percentage for this plan." : string.Empty,
                 windows,
                 now,
                 summary);

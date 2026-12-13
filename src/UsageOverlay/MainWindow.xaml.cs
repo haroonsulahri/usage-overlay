@@ -1677,7 +1677,7 @@ public partial class MainWindow : Window
         if (cursorKeyChanged && !_cursorCredentials.TryUpdate(request.NewCursorKey, request.RemoveCursorKey))
         {
             cursorKeyChanged = false;
-            errors.Add(request.RemoveCursorKey ? "Could not remove the Cursor key." : "Could not save the Cursor key.");
+            errors.Add(request.RemoveCursorKey ? "Could not remove the Grok Build key." : "Could not save the Grok Build key.");
         }
 
         if (_options.DemoPercent is null)

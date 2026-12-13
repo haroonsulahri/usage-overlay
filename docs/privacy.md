@@ -16,13 +16,13 @@ It does not request or inspect prompts, responses, files, repository content, br
 
 For Claude (off by default), Claude Code passes a JSON description of the session to its status-line command. Usage Overlay's relay keeps only the 5-hour and weekly used percentages and reset times, the session ID, and the IDs of the Claude Code process and its parent processes. It discards everything else, including the working directory, model, cost and transcript path, without storing or logging it. Turning Claude on edits the `statusLine` entry of Claude Code's `settings.json`. A restore point is kept, and turning Claude off restores the previous entry.
 
-For Cursor (off by default, experimental), the overlay sends the email you enter as a search term to Cursor's Admin API and reads that member's spend, spend limit and billing-cycle start.
+For Grok Build (off by default, experimental), the overlay sends the email you enter as a search term to Grok Build's Admin API and reads that member's spend, spend limit and billing-cycle start.
 
 Two unofficial sources are separately opt-in:
 
 - **Claude sign-in:** reads the OAuth access token from Claude Code's `.credentials.json` and sends it only to `api.anthropic.com/api/oauth/usage`, every 5 minutes, to read the 5-hour and weekly utilization. Saved-sign-in changes are detected through file metadata within the existing two-second poll. Credentials are read-only unless the separate automatic-renewal option below is enabled.
 - **Automatic Claude renewal:** off by default and separately enabled in Settings. On access-token expiry or one usage HTTP 401, sends the existing refresh token, client identifier and existing scopes only to `https://platform.claude.com/v1/oauth/token`. Saves the renewed access token, expiry and any rotated refresh token atomically in the same private `.credentials.json`, preserving unrelated fields and Windows access controls. Uses Claude Code's current and legacy refresh locks; another login's file update takes precedence. It never logs tokens, starts a CLI/browser, or sends a model prompt. Disabling the option prevents future renewals; an already-issued renewal is saved before stopping so its rotated token is not lost. Network failures and rate limits are retried; unusable renewal credentials require sign-in. Temporary files stay in the Claude configuration directory and are removed after use.
-- **Cursor sign-in:** opens Cursor's `state.vscdb` read-only to read `cursorAuth/accessToken`, and sends it only to `cursor.com` (and, as a fallback, `api2.cursor.sh`) every 5 minutes to read plan usage. The token is not stored or logged.
+- **Grok Build sign-in:** opens Grok Build's `state.vscdb` read-only to read `cursorAuth/accessToken`, and sends it only to `api2.cursor.sh` every 5 minutes to read plan usage. The token is not stored or logged.
 
 ## Data stored
 
@@ -34,7 +34,7 @@ Other local files:
 - `overlay.log` stores redacted and truncated diagnostic messages.
 - `claude-usage.json` (Claude on) stores Claude plan-limit percentages, reset times, session IDs and process IDs.
 - `claude-statusline.json` (Claude on) stores the Claude Code status-line entry to restore.
-- `cursor-admin-key.bin` (Cursor key saved) stores the Cursor Admin API key encrypted with Windows DPAPI for the current user. The key is never written to settings or logs.
+- `cursor-admin-key.bin` (Grok Build key saved) stores the Grok Build Admin API key encrypted with Windows DPAPI for the current user. The key is never written to settings or logs.
 
 Neither file is uploaded by this application. After opting in, `reporting.json` stores a random installation ID and the last attempted reporting date. This identity survives upgrades and disabling/re-enabling reporting; deleting the local state may create a new reporting installation.
 
@@ -48,7 +48,7 @@ Authentication is owned by Codex CLI and Codex services. The overlay asks the su
 
 The overlay does not open a network listener. The Codex App Server process uses the account's existing Codex connection to retrieve usage metadata. Claude support makes no network requests; Claude Code supplies the limits locally.
 
-With Cursor on, Usage Overlay sends `POST https://api.cursor.com/teams/spend` at most every 15 minutes, or once a minute when you choose Refresh usage. The request carries the Admin API key as Basic authentication, the email as a search term, and the Usage Overlay version in the user-agent.
+With Grok Build on, Usage Overlay sends `POST https://api.cursor.com/teams/spend` at most every 15 minutes, or once a minute when you choose Refresh usage. The request carries the Admin API key as Basic authentication, the email as a search term, and the Usage Overlay version in the user-agent.
 
 When the user explicitly selects **Check for updates**, Usage Overlay makes one HTTPS request to the public GitHub Releases API for `haroonsulahri/usage-overlay`. The request contains the standard HTTP metadata required by GitHub and the installed Usage Overlay version in the user-agent. No settings, usage percentages, account data, logs, or identifiers are sent by Usage Overlay. It does not check for updates automatically.
 

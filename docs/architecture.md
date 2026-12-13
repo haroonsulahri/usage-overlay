@@ -2,7 +2,7 @@
 
 ## Overview
 
-Usage Overlay is a Windows-only companion process. It does not modify the Codex, Claude or Cursor apps or render inside them.
+Usage Overlay is a Windows-only companion process. It does not modify the Codex, Claude or Grok Build apps or render inside them.
 
 ```text
 codex app-server ──JSON-RPC──► AppServerClient ──► CodexUsageProvider ──┐
@@ -13,7 +13,7 @@ Claude Code status line                                                  │  Pr
                                                                          │        │
 api.cursor.com /teams/spend ───────────────────► CursorUsageProvider ────┘        │
                                                                                   │
-HostWindowLocator (foreground Codex, Claude, Cursor or Claude Code window) ───────┘
+HostWindowLocator (foreground Codex, Claude, Grok Build or Claude Code window) ───────┘
 ```
 
 Each provider turns its source into the same `ProviderUsageState`: a connection state, short status text, and an ordered list of limit windows. Claude places the 5-hour window first when available and retains weekly usage as a detail row; other providers retain their existing ordering. The rail shows the provider of the app in front; the card lists the others.
@@ -26,7 +26,7 @@ Platform-neutral logic:
 
 - The provider model (`UsageProviderKind`, `ProviderUsageState`) and Codex status mapping
 - Claude status-line parsing and the `claude-usage.json` snapshot model, including host-session tracking
-- Cursor Admin API spend parsing
+- Grok Build Admin API spend parsing
 - Supported-app window identification
 - Rate-limit payload parsing
 - Percentage normalization and severity thresholds
@@ -38,10 +38,10 @@ Platform-neutral logic:
 
 Windows integration:
 
-- `UsageProvider` background lifecycle shared by the Codex, Claude and Cursor providers
+- `UsageProvider` background lifecycle shared by the Codex, Claude and Grok Build providers
 - App Server process lifecycle and JSON-RPC transport
 - The Claude Code status-line relay (`Program.Main` handles `--claude-statusline` before WPF starts) and the reversible `~/.claude/settings.json` integration
-- DPAPI storage for the Cursor Admin API key
+- DPAPI storage for the Grok Build Admin API key
 - Active app window detection, including terminals and editors that host Claude Code
 - WPF rail, detail card, animation, menus, and drag behavior
 - Native Settings window and appearance application
@@ -83,13 +83,13 @@ Automatic renewal is separately disabled by default. When enabled, an expired ac
 
 Renewed credentials preserve unrelated JSON fields, are flushed into a private temporary file and replace the original atomically with its Windows access controls. Once a rotating-token request is issued, its bounded save finishes even when the provider stops, so the new refresh token is not lost. No terminal, browser or model prompt is launched. Authentication rejection requires login; network failures and rate limits preserve credentials and back off. Credentials remain read-only when renewal is disabled.
 
-### Cursor
+### Grok Build
 
 `CursorUsageProvider` reads the DPAPI-protected key and calls `POST https://api.cursor.com/teams/spend` every 15 minutes, filtered by the configured email. Rejected keys and unknown members are reported in the card. Network failures keep the last reading, marked stale. With a spend limit (`hardLimitOverrideDollars` or `monthlyLimitDollars`), or `totalPercentUsed` when the response includes it, the rail shows a percentage. Otherwise the card shows the amount spent.
 
 ## Window behavior
 
-The overlay matches the Microsoft Store Codex package by process path, the Claude desktop app and native Claude Code by `claude.exe`, Cursor by `Cursor.exe`, and Claude Code hosts by the recorded process chain. It hides unless a supported, enabled app's window is foreground and visible. It uses per-monitor DPI scaling and clamps custom positions inside the active Codex window.
+The overlay matches the Microsoft Store Codex package by process path, the Claude desktop app and native Claude Code by `claude.exe`, Grok Build by `Cursor.exe`, and Claude Code hosts by the recorded process chain. It hides unless a supported, enabled app's window is foreground and visible. It uses per-monitor DPI scaling and clamps custom positions inside the active Codex window.
 
 The WPF tool window is topmost and non-activating. It can receive pointer input without taking keyboard focus from Codex.
 
@@ -102,7 +102,7 @@ The WPF tool window is topmost and non-activating. It can receive pointer input 
 
 Settings contain theme, placement, offsets, fullscreen preference, and pause expiry. Logs contain redacted, truncated status and error messages.
 
-Additional settings control which apps are tracked (Codex, Claude, Cursor and the Cursor email), supported-app-only visibility, monitor following, Follow app/Dark/Light appearance, remaining-versus-used display, colour thresholds, animation, compact labels, CLI path, and polling interval. Follow app samples only a few active-window background pixels to infer light or dark; it does not store or log screen content. Existing settings files remain compatible because missing fields receive bounded defaults. On first launch, Usage Overlay imports settings from `%LOCALAPPDATA%\QuotaRail\settings.json` or the older `%LOCALAPPDATA%\CodexUsageOverlay\settings.json` location when no Usage Overlay settings file exists.
+Additional settings control which apps are tracked (Codex, Claude, Grok Build and the Grok Build email), supported-app-only visibility, monitor following, Follow app/Dark/Light appearance, remaining-versus-used display, colour thresholds, animation, compact labels, CLI path, and polling interval. Follow app samples only a few active-window background pixels to infer light or dark; it does not store or log screen content. Existing settings files remain compatible because missing fields receive bounded defaults. On first launch, Usage Overlay imports settings from `%LOCALAPPDATA%\QuotaRail\settings.json` or the older `%LOCALAPPDATA%\CodexUsageOverlay\settings.json` location when no Usage Overlay settings file exists.
 
 ## Failure handling
 

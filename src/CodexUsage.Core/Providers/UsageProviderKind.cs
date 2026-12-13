@@ -19,7 +19,7 @@ public static class UsageProviderCatalog
     public static string DisplayName(UsageProviderKind provider) => provider switch
     {
         UsageProviderKind.Claude => "Claude",
-        UsageProviderKind.Cursor => "Cursor",
+        UsageProviderKind.Cursor => "Grok Build",
         _ => "Codex"
     };
 
