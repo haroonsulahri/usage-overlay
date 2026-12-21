@@ -4,6 +4,14 @@
 
 **See how much AI usage you have left without leaving the app you're working in.**
 
+## macOS public preview
+
+[Download v0.6.0 for Apple Silicon](https://github.com/haroonsulahri/usage-overlay/releases/tag/macos-v0.6.0) · [Mac setup, privacy and build instructions](macOS/README.md) · [Swift source](macOS/Sources)
+
+The native Mac app supports macOS 14 or later. It shows Codex usage in the menu bar and a floating rail. Claude and Cursor integrations are optional and experimental. The preview is ad hoc signed and has not been notarized by Apple.
+
+## Windows
+
 Usage Overlay is a small, open-source Windows companion for AI coding apps. It places a slim usage rail beside **Codex**, **Claude** (the desktop app and Claude Code terminals) and **Grok Build**, and opens a compact detail card when you need the numbers. The rail follows whichever app is in front, so you always see the limit that matters right now.
 
 It runs as its own process. It does not modify these apps, inject code into them or read conversations. By default it never handles your credentials; the optional unofficial account sources described below read the sign-in Claude Code or Grok Build saved on your PC.

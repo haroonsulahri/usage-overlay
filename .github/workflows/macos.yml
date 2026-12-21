@@ -1,0 +1,41 @@
+name: macOS preview
+
+on:
+  pull_request:
+    paths:
+      - 'macOS/**'
+      - '.github/workflows/macos.yml'
+      - 'assets/icon.svg'
+      - 'src/UsageOverlay/Assets/Logos/**'
+      - 'docs/images/providers/**'
+  push:
+    branches: [main]
+    tags: ['macos-v*']
+    paths:
+      - 'macOS/**'
+      - '.github/workflows/macos.yml'
+      - 'assets/icon.svg'
+      - 'src/UsageOverlay/Assets/Logos/**'
+      - 'docs/images/providers/**'
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package:
+    runs-on: macos-15
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: macOS
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run offline checks
+        run: swift run LimitsTests
+      - name: Build and verify app
+        run: |
+          ./build.sh
+          unzip -tq dist/*.zip
+          codesign --verify --strict "dist/Usage Overlay.app"
