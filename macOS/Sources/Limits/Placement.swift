@@ -7,10 +7,29 @@ public enum Placement {
                y: max(area.minY, min(point.y, area.maxY - 166)), width: 36, height: 166)
     }
 
-    public static func detail(for frame: CGRect, height: CGFloat, in area: CGRect) -> CGRect {
-        let x = frame.midX < area.midX ? frame.maxX + 6 : frame.minX - 266
-        let y = max(area.minY, min(frame.midY - height / 2, area.maxY - height))
-        return CGRect(x: x, y: y, width: 260, height: height)
+    private static let gap: CGFloat = 6
+    private static let margin: CGFloat = 8
+
+    private static func side(of frame: CGRect, in area: CGRect) -> (right: Bool, room: CGFloat) {
+        let left = frame.minX - area.minX - gap - margin
+        let right = area.maxX - frame.maxX - gap - margin
+        return right > left ? (true, right) : (false, left)
+    }
+
+    /// Scales the card with the tracked window, within readable limits and the space beside the rail.
+    public static func detailWidth(for frame: CGRect, window: CGRect?, in area: CGRect) -> CGFloat {
+        let scaled = (anchor(window, on: area).width * 0.2).rounded()
+        return max(0, min(max(220, min(scaled, 300)), side(of: frame, in: area).room))
+    }
+
+    public static func detailHeight(in area: CGRect) -> CGFloat { max(0, area.height - margin * 2) }
+
+    public static func detail(for frame: CGRect, size: CGSize, in area: CGRect) -> CGRect {
+        let height = min(size.height.rounded(.up), detailHeight(in: area))
+        let x = side(of: frame, in: area).right ? frame.maxX + gap : frame.minX - gap - size.width
+        let y = max(area.minY + margin, min(frame.midY - height / 2, area.maxY - margin - height))
+        // Whole points match the frame AppKit applies, so an idle card is never repositioned.
+        return CGRect(x: x.rounded(), y: y.rounded(), width: size.width, height: height)
     }
 }
 

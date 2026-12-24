@@ -83,9 +83,24 @@ let area = CGRect(x: -1440, y: 25, width: 1440, height: 850)
 for x in [-1500, -800, 90] {
     for y in [-10, 400, 900] {
         let frame = Placement.rail(CGPoint(x: x, y: y), in: area)
-        let detail = Placement.detail(for: frame, height: 230, in: area)
+        let width = Placement.detailWidth(for: frame, window: nil, in: area)
+        let detail = Placement.detail(for: frame, size: CGSize(width: width, height: 230), in: area)
         checkTrue(area.contains(frame) && area.contains(detail) && !frame.intersects(detail))
     }
+}
+let edge = Placement.rail(CGPoint(x: 0, y: 400), in: area)
+for (window, expected) in [(500.0, 220.0), (1200, 240), (1440, 288)] {
+    let bounds = CGRect(x: area.minX, y: area.minY, width: window, height: 800)
+    checkEqual(Placement.detailWidth(for: edge, window: bounds, in: area), expected)
+}
+let wide = CGRect(x: 0, y: 0, width: 3840, height: 2000)
+checkEqual(Placement.detailWidth(for: Placement.rail(.zero, in: wide), window: nil, in: wide), 300)
+let small = CGRect(x: 0, y: 0, width: 260, height: 300)
+for x in [0.0, 100, 260] {
+    let frame = Placement.rail(CGPoint(x: x, y: 60), in: small)
+    let width = Placement.detailWidth(for: frame, window: nil, in: small)
+    let detail = Placement.detail(for: frame, size: CGSize(width: width, height: 900), in: small)
+    checkTrue(small.contains(detail) && !frame.intersects(detail) && detail.height == 284)
 }
 print("Rail and detail placement checks passed")
 
@@ -158,7 +173,7 @@ func testTracking() {
     let newFrame = Placement.restore(fraction, in: above)
     checkEqual(newFrame.midX, above.midX)
     checkEqual(newFrame.midY, above.midY)
-    checkTrue(above.contains(Placement.detail(for: newFrame, height: 250, in: above)))
+    checkTrue(above.contains(Placement.detail(for: newFrame, size: CGSize(width: 260, height: 250), in: above)))
 }
 
 func testStream() throws {

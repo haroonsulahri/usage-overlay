@@ -44,7 +44,7 @@ The build produces an ad hoc signed app and ZIP for the build machine's architec
 
 ### Using the rail
 
-By default Codex starts at 100% remaining and counts down as you work. Claude and Cursor show usage consumed. Alerts are based on usage consumed for all providers. Hover over the rail for limit windows, live countdowns and local reset times. The detail card counts down each second and requests fresh data just after a reported reset. Click the rail, use the pin button or choose **Pin Details** in the menu to keep the card open. Unpin to return to hover mode. Pinning persists across launches and follows the selected provider.
+By default Codex starts at 100% remaining and counts down as you work. Claude and Cursor show usage consumed. Alerts are based on usage consumed for all providers. Hover over the rail for limit windows, live countdowns and local reset times. The detail card scales with the active window, scrolls when space is short, counts down each second and requests fresh data just after a reported reset. Click the rail, use the pin button or choose **Pin Details** in the menu to keep the card open. Unpin to return to hover mode. Pinning persists across launches and follows the selected provider.
 
 **Hide in full screen** is off by default. When enabled, the app hides both panels when a frontmost app window covers the rail’s display. This uses window bounds, so a borderless window covering the entire screen also qualifies. The menu bar control stays available.
 

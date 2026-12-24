@@ -31,6 +31,7 @@ final class Controller: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let prefs = UserDefaults.standard
     let rail = RailPanel()
     let card = NSPanel()
+    let layout = CardLayout()
     let tracker = WindowTracker()
     var appliedTheme = ""
     var pinned: Bool { prefs.bool(forKey: "pinDetails") }
@@ -162,7 +163,7 @@ final class Controller: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if displayed != provider {
             displayed = provider
             rail.contentView = NSHostingView(rootView: Rail(reading: reading))
-            card.contentView = NSHostingView(rootView: Details(readings: readings, reading: reading) { [weak self] in self?.start(provider) })
+            card.contentView = CardHost(rootView: Details(readings: readings, reading: reading, layout: layout) { [weak self] in self?.start(provider) })
         }
         let prefix = enabled(.claude) || enabled(.cursor) ? String(provider.rawValue.prefix(2)) + " " : ""
         let value = reading.rows.first?.percentage(for: provider, mode: .selected(provider)) ?? (reading.busy ? "…" : "!")
@@ -394,8 +395,13 @@ final class Controller: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         if rail.frame != frame { rail.setFrame(frame, display: true) }
         if !rail.isVisible { rail.orderFrontRegardless() }
+        let width = Placement.detailWidth(for: frame, window: window, in: area)
+        let maxHeight = Placement.detailHeight(in: area)
+        if layout.width != width { layout.width = width }
+        if layout.maxHeight != maxHeight { layout.maxHeight = maxHeight }
+        card.contentView?.layoutSubtreeIfNeeded()
         let height = card.contentView?.fittingSize.height ?? 180
-        let detail = Placement.detail(for: frame, height: height, in: area)
+        let detail = Placement.detail(for: frame, size: CGSize(width: width, height: height), in: area)
         expanded = pinned || frame.contains(pointer) || (expanded && detail.union(frame).insetBy(dx: -4, dy: -4).contains(pointer))
         if expanded {
             if card.frame != detail { card.setFrame(detail, display: true) }
